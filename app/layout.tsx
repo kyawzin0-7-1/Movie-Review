@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Clapperboard, Play } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { GenreType } from "@/types/globals";
+import Link from "next/link";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -66,13 +67,24 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <div className="flex">
           <aside className="flex flex-col border-r p-4 gap-2 min-w-50">
+            <Button asChild>
+              <Link
+                href={"/"}
+                className="flex items-center gap-1 justify-start"
+              >
+                All Movies
+              </Link>
+            </Button>
             {genres.map((genre) => {
               return (
                 <Button asChild variant={"outline"} key={genre.id}>
-                  <span className="flex items-center gap-1 justify-start">
+                  <Link
+                    href={`/genre/${genre.name}/${genre.id}`}
+                    className="flex items-center gap-1 justify-start"
+                  >
                     <Play />
                     {genre.name}
-                  </span>
+                  </Link>
                 </Button>
               );
             })}
