@@ -54,7 +54,7 @@ async function DetailContent({ params }: { params: Promise<{ id: string }> }) {
           />
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/30" />
+        <div className="absolute inset-0 bg-linear-to-r from-slate-950 via-slate-950/85 to-slate-950/30" />
 
         <div className="relative z-10 flex flex-col md:flex-row gap-8 p-8 items-center md:items-start">
           {movie.poster_path && (
@@ -83,8 +83,8 @@ async function DetailContent({ params }: { params: Promise<{ id: string }> }) {
 
       <h3 className="pb-4 border-b text-xl font-bold mb-4">Cast</h3>
       <div className="flex gap-4 flex-wrap">
-        {casts.map((cast) => (
-          <div key={cast.id} className="w-46 mb-4">
+        {casts.map((cast, index) => (
+          <div key={`${cast.id}-${index}`} className="w-46 mb-4">
             {cast.profile_path ? (
               <Link href={`/person/${cast.id}`}>
                 <img
