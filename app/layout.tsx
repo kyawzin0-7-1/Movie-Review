@@ -7,6 +7,8 @@ import { Clapperboard, Play } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { GenreType } from "@/types/globals";
 import Link from "next/link";
+import GenreSidebar from "@/components/genre-sidebar";
+import { Suspense } from "react";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -66,7 +68,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </form>
         </header>
         <div className="flex">
-          <aside className="flex flex-col border-r p-4 gap-2 min-w-50">
+          {/* <aside className="flex flex-col border-r p-4 gap-2 min-w-50">
             <Button asChild>
               <Link
                 href={"/"}
@@ -88,7 +90,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                 </Button>
               );
             })}
-          </aside>
+          </aside> */}
+          <Suspense fallback={<aside className="min-w-50 border-r p-4" />}>
+            <GenreSidebar genres={genres} />
+          </Suspense>
           <main className="p-4">{children}</main>
         </div>
       </body>
