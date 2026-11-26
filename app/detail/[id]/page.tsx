@@ -1,4 +1,4 @@
-import { MovieType, PersonType } from "@/types/globals";
+import { MovieType, PersonType } from "@/types/global";
 import Link from "next/link";
 import { Suspense } from "react";
 

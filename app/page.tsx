@@ -1,5 +1,5 @@
 import PostCard from "@/components/post-card";
-import { MovieType } from "@/types/globals";
+import { MovieType } from "@/types/global";
 
 async function fetchPopular(): Promise<MovieType[]> {
   "use cache";

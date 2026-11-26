@@ -3,12 +3,12 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Clapperboard, Play } from "lucide-react";
+import { Clapperboard } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { GenreType } from "@/types/globals";
-import Link from "next/link";
+import { GenreType } from "@/types/global";
 import GenreSidebar from "@/components/genre-sidebar";
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -41,6 +41,12 @@ async function fetchGenres(): Promise<GenreType[]> {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const genres = await fetchGenres();
+
+  async function search(formData: FormData) {
+    "use server";
+    const q = formData.get("q");
+    redirect(`/search?q=${q}`);
+  }
   return (
     <html
       lang="en"
@@ -62,9 +68,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             Movie Review
           </h1>
 
-          <form className="flex gap-1 items-center">
-            <Input placeholder="movie name" />
-            <Button>Search</Button>
+          <form action={search} className="flex gap-1 items-center">
+            <Input name="q" placeholder="movie name" />
+            <Button type="submit">Search</Button>
           </form>
         </header>
         <div className="flex">

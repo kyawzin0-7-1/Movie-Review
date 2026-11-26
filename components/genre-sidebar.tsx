@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Play } from "lucide-react";
-import { GenreType } from "@/types/globals";
+import { GenreType } from "@/types/global";
 
 export default function GenreSidebar({ genres }: { genres: GenreType[] }) {
   const pathname = usePathname();

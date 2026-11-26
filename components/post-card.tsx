@@ -1,4 +1,4 @@
-import { MovieType } from "@/types/globals";
+import { MovieType } from "@/types/global";
 import Link from "next/link";
 
 const poster = "http://image.tmdb.org/t/p/w185";
