@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 
 export async function GET(
   _req: NextRequest,
-  ctx: RouteContext<"/person/[id]">,
+  ctx: RouteContext<"/persondetail/[id]">,
 ) {
   const { id } = await ctx.params;
 
