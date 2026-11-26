@@ -66,7 +66,6 @@ async function PersonContent({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <div className="flex flex-col md:flex-row gap-8 p-4 max-w-6xl">
-      {/* ဘယ်ဘက်ခြမ်း: Profile ပုံ */}
       <div className="w-full md:w-72 shrink-0">
         {person.profile_path ? (
           <img
@@ -75,13 +74,12 @@ async function PersonContent({ params }: { params: Promise<{ id: string }> }) {
             className="w-full rounded-xl object-cover shadow-md"
           />
         ) : (
-          <div className="w-full aspect-[2/3] rounded-xl bg-gray-200 flex items-center justify-center text-gray-500">
+          <div className="w-full aspect-2/3 rounded-xl bg-gray-200 flex items-center justify-center text-gray-500">
             No Image
           </div>
         )}
       </div>
 
-      {/* ညာဘက်ခြမ်း: Name, Biography, Known For */}
       <div className="flex-1 min-w-0">
         <h1 className="text-3xl font-bold mb-2">{person.name}</h1>
         <p className="text-sm text-gray-500 mb-6">
